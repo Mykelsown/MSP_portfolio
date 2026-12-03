@@ -11,7 +11,11 @@ export const profile = {
   phone: "09132392431",
   github: "https://github.com/Mykelsown",
   githubHandle: "github.com/Mykelsown",
-  resumePdf: "/resume/Samuel_Micheal_Pelumi_Resume.pdf",
+  // One resume per track, so each visitor gets the one for the section they are viewing.
+  resumes: {
+    ml: { href: "/resume/Samuel_Micheal_Pelumi_ML_Engineer_Resume.pdf", label: "ML engineer resume" },
+    fullstack: { href: "/resume/Samuel_Micheal_Pelumi_FullStack_Resume.pdf", label: "Full-stack resume" },
+  },
   tagline:
     "I build models that answer business questions, and the software that puts them in front of people.",
   linkedin: "https://www.linkedin.com/in/micheal-samuel-ba602b292/",

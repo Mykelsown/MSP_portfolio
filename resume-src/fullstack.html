@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Samuel Micheal Pelumi, Full-Stack Software Engineer</title>
+  <link rel="stylesheet" href="resume.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Samuel Micheal Pelumi</h1>
+      <p class="role">Full-Stack Software Engineer · Go, React, PostgreSQL</p>
+    </div>
+    <p class="contact">
+      Lagos, Nigeria · 09132392431<br />
+      <a href="mailto:mykelsamuel512@gmail.com">mykelsamuel512@gmail.com</a><br />
+      <a href="https://github.com/Mykelsown">github.com/Mykelsown</a> · <a href="https://mykelsown.netlify.app/?track=fullstack">mykelsown.netlify.app</a><br />
+      <a href="https://www.linkedin.com/in/micheal-samuel-ba602b292/">linkedin.com/in/micheal-samuel-ba602b292</a>
+    </p>
+  </header>
+
+  <p class="summary">
+    Full-stack engineer who builds layered Go services on PostgreSQL with React and TypeScript frontends, and ships them to
+    production. Recent work covers multi-bank payments with atomic rollback, a full e-commerce platform and a real-time
+    industrial data system. A Mechatronics Engineering background gives a systems-first approach: clear boundaries, versioned
+    migrations, tests for logic that breaks quietly, and repeatable deployments.
+  </p>
+
+  <h2>Technical skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Go, TypeScript, JavaScript (ES6+), SQL, Python, Rust (working), HTML, CSS</dd>
+    <dt>Backend</dt><dd>Go (chi, net/http), Node.js, REST APIs, session and PIN auth, worker pools, Server-Sent Events</dd>
+    <dt>Frontend</dt><dd>React 19, Vite, Tailwind CSS v4, design tokens, accessible UI, live dashboards, OAuth</dd>
+    <dt>Data</dt><dd>PostgreSQL, versioned SQL migrations, schema design, Rust SQLx pooling</dd>
+    <dt>Delivery</dt><dd>Docker, GitHub Actions, Vercel, Railway, Render, Netlify; Paystack, Resend, Anthropic API</dd>
+  </dl>
+
+  <h2>Selected projects</h2>
+  <div class="item">
+    <div class="item-head"><strong>Apapo, multi-bank payments</strong><span class="meta">Access Youth Tech Forge 2026</span></div>
+    <p class="sub">Go 1.24, chi, PostgreSQL, Docker; React 19, TypeScript, Tailwind v4 frontend by a teammate</p>
+    <ul>
+      <li>Designed and built the Go backend: Split-Pay pays one amount from several bank accounts and rolls every leg back if any part fails, with a retry worker for failed reversals.</li>
+      <li>Split-Receive divides incoming money by user rules into a settlement ledger; Safe Send checks the recipient before money moves.</li>
+      <li>Idempotent transfers, integer-kobo accounting (no float drift), encrypted bank links, PIN auth, audit log, 9 PostgreSQL migrations. Runs against simulated banks.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>SkinByWura, full-stack e-commerce</strong><span class="meta">skinbywura.vercel.app</span></div>
+    <p class="sub">React, Vite, Go, PostgreSQL, Vercel</p>
+    <ul>
+      <li>React storefront with filter, sort and search, cart, wishlist, auth, checkout drawer and order history.</li>
+      <li>Go API layered into handlers, services and stores per domain, session auth, 5 versioned migrations plus seed data; cart bound to the authenticated session.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>RSV, Refinery Supply Verification</strong><span class="meta">rsv-project-fawn.vercel.app</span></div>
+    <p class="sub">Go, Chi, PostgreSQL 15, Docker, React, TypeScript, SSE</p>
+    <ul>
+      <li>Tamper-evident record of crude intake, throughput and truck loading, reconciled daily and shown on role-specific dashboards and a regulator portal.</li>
+      <li>Live updates over Server-Sent Events with role-based access; diagnosed and fixed a cumulative-reading bug that inflated daily totals.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>TxLINE Sharp and DevMatch, hackathon builds</strong><span class="meta">2025 to 2026</span></div>
+    <ul>
+      <li>TxLINE Sharp: a Go agent on Railway flags sharp odds moves, anchors each to a Solana block hash and has an LLM write the analysis. DevMatch: a zero-knowledge contract on Midnight that matches developers to teams without revealing profiles.</li>
+    </ul>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="item">
+    <div class="item-head"><strong>Backend Developer (Contract), KSI Gadgets</strong><span class="meta">Ongoing</span></div>
+    <ul>
+      <li>Build and maintain Node.js and TypeScript services, including transactional email via Resend; resolved PostgreSQL authentication issues affecting reliability.</li>
+      <li>Integrated Paystack end to end: checkout, callback and status pages, coupons and guest checkout.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>Solana Infrastructure Engineer, Superteam Nigeria Advanced Infrastructure Challenge</strong><span class="meta">2026</span></div>
+    <ul>
+      <li>Built a TypeScript transaction stack (Yellowstone gRPC streaming, Jito bundles, lifecycle tracking to finalized) and an LLM agent on the Anthropic SDK that prices tips from live percentiles.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>Open Source Contributor, InheritX (Fracverse)</strong><span class="meta">Ongoing</span></div>
+    <ul><li>Implemented SQLx-based PostgreSQL connection pooling in Rust, kept clean under cargo clippy to meet maintainer review standards.</li></ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>Frontend Developer, Freelance and Open Source</strong><span class="meta">2023 to present</span></div>
+  </div>
+
+  <h2>Education</h2>
+  <ul>
+    <li>National Diploma, Mechatronics Engineering, Lagos State Polytechnic (LASPOTECH), 2021 to 2024</li>
+    <li>L2E Software Engineering Track (Go), 2025 to 2026 · GCI World 2026 data science, University of Tokyo, in progress</li>
+  </ul>
+</body>
+</html>

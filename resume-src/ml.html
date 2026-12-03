@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Samuel Micheal Pelumi, Data Scientist and ML Engineer</title>
+  <link rel="stylesheet" href="resume.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Samuel Micheal Pelumi</h1>
+      <p class="role">Data Scientist &amp; ML Engineer · Python, LightGBM, SQL</p>
+    </div>
+    <p class="contact">
+      Lagos, Nigeria · 09132392431<br />
+      <a href="mailto:mykelsamuel512@gmail.com">mykelsamuel512@gmail.com</a><br />
+      <a href="https://github.com/Mykelsown">github.com/Mykelsown</a> · <a href="https://mykelsown.netlify.app/?track=ml">mykelsown.netlify.app</a><br />
+      <a href="https://www.linkedin.com/in/micheal-samuel-ba602b292/">linkedin.com/in/micheal-samuel-ba602b292</a>
+    </p>
+  </header>
+
+  <p class="summary">
+    Data scientist and ML engineer working on tabular machine learning end to end: cleaning and exploring data, engineering
+    features with domain sense, validating models properly and turning the output into a business case someone can act on.
+    Training with the Matsuo-Iwasawa Lab at the University of Tokyo (GCI World 2026). A full-stack engineering background
+    (Go, React, PostgreSQL) means the work ships as packaged, tested, reproducible code, and can be served behind an API.
+  </p>
+
+  <h2>Skills</h2>
+  <dl class="skills">
+    <dt>Languages</dt><dd>Python, SQL; also Go and TypeScript for serving models and building products</dd>
+    <dt>Data</dt><dd>pandas, NumPy, Matplotlib, Seaborn, joins and reshaping, missing-value handling</dd>
+    <dt>Modelling</dt><dd>scikit-learn, LightGBM, logistic regression, gradient boosting, bagging, regularisation, tuning</dd>
+    <dt>Evaluation</dt><dd>Stratified k-fold CV, hold-out discipline, ROC-AUC, PR-AUC, precision, recall, F1, decile and lift analysis</dd>
+    <dt>Analytics</dt><dd>Business case and sensitivity modelling, RFM segmentation, churn analysis</dd>
+    <dt>Engineering</dt><dd>Jupyter and Colab, Python packaging and CLIs, pytest, GitHub Actions, Docker, Anthropic SDK</dd>
+  </dl>
+
+  <h2>Machine learning projects</h2>
+  <div class="item">
+    <div class="item-head"><strong>Telecom Churn and Retention ROI</strong><span class="meta">GCI World final assignment, Nov 2026</span></div>
+    <p class="sub">Python, pandas, LightGBM, scikit-learn · github.com/Mykelsown/telecom-churn-retention</p>
+    <ul>
+      <li>Predicted which of 100,000 telecom customers churn in the next 31 to 60 days by joining two client files and engineering usage-trend and handset-age features.</li>
+      <li>LightGBM reached <span class="metric">0.698 hold-out ROC-AUC</span> against a 0.635 logistic baseline (5-fold CV mean 0.700), with the hold-out used once and tree count tuned on training data only.</li>
+      <li>Reweighted to a real 0.93% monthly churn rate: contacting the riskiest 10% reaches 266 leavers vs 93 at random (2.9x), so a retention offer breaks even at <span class="metric">$1.50 vs $0.55</span> per contact (2.74x), with a sourced sensitivity grid.</li>
+      <li>Excluded the ethnicity column so targeting never depends on it.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>Home Credit Default Risk</strong><span class="meta">GCI World in-class competition, Oct to Nov 2026</span></div>
+    <p class="sub">Python, pandas, LightGBM, scikit-learn, pytest · github.com/Mykelsown/home-credit-default-risk</p>
+    <ul>
+      <li>Predicted loan default on 171,202 applications with an 8.07% default rate, scored on ROC-AUC.</li>
+      <li>Built 44 features (12 engineered): lender-style ratios, combined external credit scores, and a fix for a placeholder value hiding as real data.</li>
+      <li>Stratified 5-fold CV with averaged fold models: <span class="metric">0.7595 out-of-fold ROC-AUC</span>, every fold within 0.01 (0.7559 to 0.7651). Final ranking is announced Dec 17.</li>
+    </ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>Reproducible packaging for both projects</strong></div>
+    <ul>
+      <li>Turned each notebook into a Python package with a CLI, a synthetic-data generator, 19 pytest tests in total and GitHub Actions CI on Python 3.11 and 3.12; each package reproduces its notebook's metrics exactly.</li>
+    </ul>
+  </div>
+
+  <h2>Applied AI</h2>
+  <div class="item">
+    <ul>
+      <li><strong>LLM tip-pricing agent</strong> (Superteam Nigeria, 2026): an agent on the Anthropic SDK prices Solana Jito bundle tips from live percentile data and recent outcomes, replacing hard-coded values.</li>
+      <li><strong>Autonomous odds-analysis agent</strong> (TxLINE Sharp hackathon): a Go service detects sharp betting-market moves, anchors each signal on-chain and has an LLM write the analysis, running unattended on Railway.</li>
+      <li><strong>Payment risk checks</strong> (Apapo): recipient checks from scam reports and lookups before money moves, served from a Go API I built.</li>
+    </ul>
+  </div>
+
+  <h2>Engineering experience</h2>
+  <div class="item">
+    <div class="item-head"><strong>Backend Developer (Contract), KSI Gadgets</strong><span class="meta">Ongoing</span></div>
+    <ul><li>Node.js and TypeScript services, Paystack payment integration end to end, and PostgreSQL reliability fixes.</li></ul>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>Full-stack projects</strong><span class="meta">2025 to 2026</span></div>
+    <ul><li>Go backends on PostgreSQL with React frontends: Apapo (multi-bank payments with atomic rollback), SkinByWura (e-commerce) and RSV (real-time refinery data over SSE).</li></ul>
+  </div>
+
+  <h2>Education</h2>
+  <div class="item">
+    <div class="item-head"><strong>GCI World 2026: Global Data Science Program, Matsuo-Iwasawa Lab, The University of Tokyo</strong><span class="meta">Sep 2026, in progress</span></div>
+    <p class="sub">Python and statistics, pandas, visualisation, supervised learning, model evaluation, feature engineering and ensembles, consumer analytics and CRM, SQL.</p>
+  </div>
+  <div class="item">
+    <div class="item-head"><strong>National Diploma, Mechatronics Engineering, Lagos State Polytechnic (LASPOTECH)</strong><span class="meta">2021 to 2024</span></div>
+  </div>
+</body>
+</html>

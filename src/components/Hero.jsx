@@ -91,11 +91,11 @@ export default function Hero({ track, onTrackChange }) {
               See my work <ArrowRight size={18} />
             </a>
             <a
-              href={profile.resumePdf}
+              href={profile.resumes[track].href}
               download
               className="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-6 py-3.5 font-bold transition-colors hover:border-[var(--accent)]"
             >
-              <Download size={18} /> Download resume
+              <Download size={18} /> {profile.resumes[track].label}
             </a>
             <a
               href={profile.linkedin}
