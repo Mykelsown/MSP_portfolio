@@ -206,18 +206,21 @@ export const mlProjects = [
 export const appliedAI = [
   {
     title: "LLM tip-pricing agent",
+    icon: "sparkles",
     context: "Smart Transaction Stack · Solana",
     body: "An agent on the Anthropic SDK that prices Jito bundle tips from live percentile data and recent outcomes, replacing hard-coded values.",
     href: "https://github.com/Mykelsown/smart_transaction_stack-solana-",
   },
   {
     title: "Autonomous odds-analysis agent",
+    icon: "pulse",
     context: "TxLINE Sharp · Hackathon",
     body: "A Go service detects sharp betting-market moves, anchors each signal on-chain and has an LLM write the analysis, running unattended on Railway.",
     href: "https://github.com/Mykelsown/txline-sharp",
   },
   {
     title: "Risk scoring in payments",
+    icon: "shield",
     context: "Apapo · Safe Send",
     body: "Recipient risk checks before money moves, using scam reports and recipient lookups, served from the Go API.",
     href: null,

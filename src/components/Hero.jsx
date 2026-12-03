@@ -1,4 +1,4 @@
-import { ArrowRight, BrainCircuit, Code2, Download } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import Curves from "./Curves";
 import Icon3D from "./Icon3D";
 import { aboutText, profile, tracks } from "../data/content";
@@ -133,8 +133,6 @@ export default function Hero({ track, onTrackChange }) {
   );
 }
 
-const TRACK_ICONS = { ml: BrainCircuit, fullstack: Code2 };
-
 // Two large entry cards that split the portfolio into its two tracks.
 function TrackChooser({ track, onTrackChange }) {
   return (
@@ -142,7 +140,6 @@ function TrackChooser({ track, onTrackChange }) {
       <p className="label mb-5 text-muted">Choose a track</p>
       <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {Object.values(tracks).map((t) => {
-          const Icon = TRACK_ICONS[t.key];
           const active = track === t.key;
           return (
             <button
@@ -158,13 +155,7 @@ function TrackChooser({ track, onTrackChange }) {
               }}
             >
               <div className="flex items-center justify-between">
-                <span
-                  className="flex h-12 w-12 items-center justify-center rounded-2xl"
-                  style={{ background: active ? "var(--bg-elevated)" : "var(--accent-soft)", color: "var(--accent-ink)" }}
-                  aria-hidden="true"
-                >
-                  <Icon size={22} />
-                </span>
+                <Icon3D name={t.key} size={60} className="group-hover:-translate-y-1" />
                 <span className="label" style={{ color: active ? "var(--accent-ink)" : "var(--text-muted)" }}>
                   {active ? "Viewing" : "Explore"}
                 </span>
