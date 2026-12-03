@@ -1,6 +1,6 @@
 # Samuel Micheal Pelumi, Portfolio
 
-My personal portfolio as a full-stack software engineer, built with React, Vite, and Tailwind CSS. A light, neutral design with a Cooper / Avant Garde type pairing, and a resume that's actually kept up to date.
+My personal portfolio as a data scientist, ML engineer and full-stack software engineer, built with React, Vite, and Tailwind CSS. The site is split into two tracks, Data Science & ML and Full-Stack Engineering. A light, neutral design with a Cooper / Avant Garde type pairing, and a resume that's actually kept up to date.
 
 ## Live site
 
@@ -10,9 +10,9 @@ https://mykelsown.netlify.app
 
 - **Light, neutral design.** Warm paper background, ink-navy type and a soft periwinkle accent.
 - **Cooper / Avant Garde type pairing.** Caprasimo (a Cooper-style display face) for headings and a self-hosted TeX Gyre Adventor (Avant Garde Gothic clone) for body text.
-- **What I Do** section covering frontend, backend, data and deployment pipelines.
-- **Currently Doing** section tracking my transition into AI and ML engineering.
-- **Top three builds**, my most active GitHub repositories ranked by commit count, plus more projects.
+- **Two tracks.** A switch in the navbar and two entry cards under the hero split the site into *Data Science & ML* and *Full-Stack Engineering*. The active track lives in `?track=ml` or `?track=fullstack`, so each has a shareable link.
+- **Data Science & ML track:** GCI World 2026 program progress (Matsuo-Iwasawa Lab, University of Tokyo), case studies of the Home Credit competition and the telecom churn final assignment with metric tiles and small accessible charts, and applied-AI work.
+- **Full-Stack track:** what I do, the three featured live products (Apapo, SkinByWura, RSV), more projects and experience.
 - **Contact form.** Name, email, and message, wired up to Netlify Forms with spam protection built in.
 - **Experience timeline** and a profile panel for education, toolkit and skills.
 - **Downloadable resume**, kept in sync with the content on the site.
@@ -51,9 +51,10 @@ npm run preview   # serve the production build locally
 
 ```
 src/
-  components/       Page sections: Navbar, Hero, Services, Now, Projects, Experience, About, Contact, Footer
+  components/       Shared sections (Navbar, Hero, About, Contact, Footer) and full-stack sections (Services, Projects, Experience)
+  components/ml/    Data science track: overview, GCI program, case studies and charts, applied AI
   components/icons/ Small custom icons not covered by lucide-react
-  hooks/            useReveal, a small scroll-triggered fade-in hook
+  hooks/            useReveal (scroll fade-in) and useTrack (active track in the URL)
   data/content.js   All page copy and structured content in one place
   assets/imgs/      Project screenshots and profile photo
 public/fonts/       Self-hosted TeX Gyre Adventor (woff2) and its license

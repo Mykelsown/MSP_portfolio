@@ -1,4 +1,4 @@
-import { ArrowUpRight, GitCommitHorizontal } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import GithubMark from "./icons/GithubMark";
 import SectionHeading from "./SectionHeading";
 import { profile, projects, topProjects } from "../data/content";
@@ -14,7 +14,7 @@ function resolveImage(name) {
 
 function monogram(title) {
   return title
-    .split(/\s+/)
+    .split(/[\s:]+/)
     .slice(0, 2)
     .map((w) => w[0])
     .join("");
@@ -22,24 +22,42 @@ function monogram(title) {
 
 function ProjectLinks({ project }) {
   return (
-    <div className="flex flex-wrap gap-5">
-      <a
-        href={project.codeHref}
-        target="_blank"
-        rel="noreferrer"
-        className="inline-flex items-center gap-1.5 text-sm font-bold text-muted hover:text-[var(--text)]"
-      >
-        <GithubMark size={15} /> Source
-      </a>
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
       {project.href && (
         <a
           href={project.href}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
+          className="inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-bold text-white transition-transform hover:scale-[1.03]"
+          style={{ background: "var(--text)" }}
         >
-          Live <ArrowUpRight size={15} />
+          Live site <ArrowUpRight size={15} />
         </a>
+      )}
+      {project.codeHref && (
+        <a
+          href={project.codeHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-muted hover:text-[var(--text)]"
+        >
+          <GithubMark size={15} /> {project.secondaryCode ? "Backend" : "Source"}
+        </a>
+      )}
+      {project.secondaryCode && (
+        <a
+          href={project.secondaryCode.href}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 text-sm font-bold text-muted hover:text-[var(--text)]"
+        >
+          <GithubMark size={15} /> {project.secondaryCode.label}
+        </a>
+      )}
+      {project.codeNote && (
+        <span className="inline-flex items-center gap-1.5 text-sm text-muted">
+          <Lock size={14} /> {project.codeNote}
+        </span>
       )}
     </div>
   );
@@ -69,12 +87,7 @@ function FeaturedProject({ project, rank }) {
         className={`relative flex flex-col justify-between gap-10 p-8 sm:p-10 ${flip ? "lg:order-2" : ""}`}
         style={{ background: "linear-gradient(160deg, var(--panel), var(--accent-soft))" }}
       >
-        <div className="flex items-center justify-between">
-          <span className="label text-accent">Top {rank} by commits</span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-bold">
-            <GitCommitHorizontal size={14} /> {project.commits} commits
-          </span>
-        </div>
+        <p className="label text-accent">{project.context}</p>
         <p className="font-display text-[7rem] leading-none sm:text-[9rem]" style={{ color: "var(--accent-ink)" }}>
           {String(rank).padStart(2, "0")}
         </p>
@@ -130,7 +143,26 @@ function ProjectCard({ project }) {
         <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
         <p className="mt-4 text-xs font-bold text-muted">{project.stack.join(" · ")}</p>
         <div className="mt-5 border-t border-hairline pt-4">
-          <ProjectLinks project={project} />
+          <div className="flex flex-wrap gap-5">
+            <a
+              href={project.codeHref}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-muted hover:text-[var(--text)]"
+            >
+              <GithubMark size={15} /> Source
+            </a>
+            {project.href && (
+              <a
+                href={project.href}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
+              >
+                Live <ArrowUpRight size={15} />
+              </a>
+            )}
+          </div>
         </div>
       </div>
     </article>
@@ -143,8 +175,8 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Selected work"
-          title="Top three builds"
-          sub="My three most active repositories on GitHub, ranked by commit count: a Go backend workshop, a real-time full-stack system and a zero-knowledge web app."
+          title="Three products, running live"
+          sub="Multi-bank payments, e-commerce and real-time industrial data: each one a Go backend on PostgreSQL with a React frontend, deployed and in use."
         />
 
         <div className="space-y-8">
