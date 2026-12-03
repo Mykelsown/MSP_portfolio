@@ -1,7 +1,7 @@
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, BrainCircuit, Code2, Download } from "lucide-react";
 import Curves from "./Curves";
 import Icon3D from "./Icon3D";
-import { aboutText, profile } from "../data/content";
+import { aboutText, profile, tracks } from "../data/content";
 import photo from "../assets/imgs/micheal-photo.jpg";
 
 const CONTACTS = [
@@ -32,7 +32,7 @@ function ContactChip({ icon, value, href }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ track, onTrackChange }) {
   return (
     <section id="about" className="relative pt-32 pb-20 sm:pt-36 lg:pb-28">
       <Curves className="-right-24 top-10 hidden h-[520px] w-[700px] lg:block" />
@@ -42,7 +42,7 @@ export default function Hero() {
           {/* Plain editorial line rather than a status badge: no pill, no glowing dot. */}
           <p className="mb-6 flex items-center gap-3 text-sm text-muted">
             <span className="h-px w-8 shrink-0" style={{ background: "var(--accent)" }} aria-hidden="true" />
-            Open to full-stack and AI/ML roles
+            Open to data science, ML engineering and full-stack roles
           </p>
 
           <h1 className="font-display text-5xl leading-[0.95] sm:text-6xl lg:text-7xl">
@@ -51,8 +51,12 @@ export default function Hero() {
             <span style={{ color: "var(--accent-ink)" }}>{profile.lastName}</span>
           </h1>
 
-          <div className="mt-6 pill-heading">
-            <span className="label">{profile.role}</span>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {profile.roles.map((r) => (
+              <span key={r} className="pill-heading">
+                <span className="label">{r}</span>
+              </span>
+            ))}
           </div>
 
           <p className="mt-7 text-sm text-muted">{aboutText.greeting}</p>
@@ -80,7 +84,7 @@ export default function Hero() {
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
             <a
-              href="#work"
+              href="#track"
               className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 font-bold text-white transition-transform hover:scale-[1.02]"
               style={{ background: "var(--text)" }}
             >
@@ -92,6 +96,14 @@ export default function Hero() {
               className="inline-flex items-center justify-center gap-2 rounded-full border border-hairline bg-surface px-6 py-3.5 font-bold transition-colors hover:border-[var(--accent)]"
             >
               <Download size={18} /> Download resume
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-2 rounded-full px-4 py-3.5 font-bold text-accent hover:underline"
+            >
+              LinkedIn <ArrowRight size={16} />
             </a>
           </div>
         </div>
@@ -110,11 +122,71 @@ export default function Hero() {
             <img src={photo} alt={profile.name} className="h-full w-full object-cover" />
           </div>
           <div className="absolute -bottom-5 -left-4 rounded-2xl border border-hairline bg-surface px-4 py-3 card-shadow">
-            <p className="label text-muted">Frontend · Backend · DevOps</p>
-            <p className="mt-1 font-display text-lg">Build, ship, scale.</p>
+            <p className="label text-muted">Data · Models · Software</p>
+            <p className="mt-1 font-display text-lg">Notebook to production.</p>
           </div>
         </div>
       </div>
+
+      <TrackChooser track={track} onTrackChange={onTrackChange} />
     </section>
+  );
+}
+
+const TRACK_ICONS = { ml: BrainCircuit, fullstack: Code2 };
+
+// Two large entry cards that split the portfolio into its two tracks.
+function TrackChooser({ track, onTrackChange }) {
+  return (
+    <div className="relative mx-auto mt-20 w-full max-w-6xl px-4 sm:px-6 lg:px-8">
+      <p className="label mb-5 text-muted">Choose a track</p>
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+        {Object.values(tracks).map((t) => {
+          const Icon = TRACK_ICONS[t.key];
+          const active = track === t.key;
+          return (
+            <button
+              key={t.key}
+              type="button"
+              aria-pressed={active}
+              onClick={() => onTrackChange(t.key)}
+              className="group flex flex-col rounded-[2rem] border p-7 text-left transition-all hover:-translate-y-1 sm:p-8"
+              style={{
+                background: active ? "linear-gradient(160deg, var(--panel), var(--accent-soft))" : "var(--bg-elevated)",
+                borderColor: active ? "var(--accent)" : "var(--border)",
+                boxShadow: "var(--card-shadow)",
+              }}
+            >
+              <div className="flex items-center justify-between">
+                <span
+                  className="flex h-12 w-12 items-center justify-center rounded-2xl"
+                  style={{ background: active ? "var(--bg-elevated)" : "var(--accent-soft)", color: "var(--accent-ink)" }}
+                  aria-hidden="true"
+                >
+                  <Icon size={22} />
+                </span>
+                <span className="label" style={{ color: active ? "var(--accent-ink)" : "var(--text-muted)" }}>
+                  {active ? "Viewing" : "Explore"}
+                </span>
+              </div>
+              <h2 className="mt-6 font-display text-3xl">{t.label}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{t.blurb}</p>
+              <dl className="mt-6 flex gap-8">
+                {t.stats.map((st) => (
+                  <div key={st.label}>
+                    <dt className="sr-only">{st.label}</dt>
+                    <dd className="font-display text-2xl" style={{ color: "var(--accent-ink)" }}>{st.value}</dd>
+                    <dd className="text-xs text-muted">{st.label}</dd>
+                  </div>
+                ))}
+              </dl>
+              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-bold text-accent">
+                {active ? "Scroll to view" : `Open ${t.short}`} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }

@@ -49,7 +49,7 @@ export const tracks = {
     blurb: "Predictive modelling, evaluation and business impact: a University of Tokyo GCI World competition and final assignment.",
     stats: [
       { value: "0.760", label: "ROC-AUC, credit default" },
-      { value: "2.7×", label: "retention ROI vs random" },
+      { value: "2.7×", label: "break-even offer vs random" },
     ],
   },
   fullstack: {
