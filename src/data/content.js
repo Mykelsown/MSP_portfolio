@@ -4,7 +4,8 @@ export const profile = {
   lastName: "Micheal Pelumi",
   shortName: "Micheal",
   initials: "favicon.svg",
-  role: "Full-Stack Software Engineer",
+  role: "Data Scientist & ML Engineer · Full-Stack Software Engineer",
+  roles: ["Data Scientist & ML Engineer", "Full-Stack Software Engineer"],
   location: "Lagos, Nigeria",
   email: "mykelsamuel512@gmail.com",
   phone: "09132392431",
@@ -12,7 +13,8 @@ export const profile = {
   githubHandle: "github.com/Mykelsown",
   resumePdf: "/resume/Samuel_Micheal_Pelumi_Resume.pdf",
   tagline:
-    "I design, build and ship complete products: the interface people touch, the services and databases behind it, and the pipelines that carry it into production.",
+    "I build models that answer business questions, and the software that puts them in front of people.",
+  linkedin: "https://www.linkedin.com/in/micheal-samuel-ba602b292/",
   mantraJa: "未だだ",
   mantraRomaji: "mada da",
   mantraMeaning: "not yet",
@@ -21,19 +23,45 @@ export const profile = {
 export const aboutText = {
   greeting: "Hi!",
   intro: [
-    { text: "My name is " },
+    { text: "I'm " },
     { text: "Samuel Micheal Pelumi", highlight: true },
-    { text: ". I am a " },
-    { text: "Full-Stack Software Engineer", highlight: true },
+    { text: ", a " },
+    { text: "data scientist and ML engineer", highlight: true },
+    { text: " with a " },
+    { text: "full-stack engineering", highlight: true },
     {
-      text: " based in Lagos, Nigeria, proficient across the frontend and the backend, from React and TypeScript interfaces to Go services, PostgreSQL schemas, Docker builds and production deploys.",
+      text: " background, based in Lagos, Nigeria. I'm training in data science with the Matsuo-Iwasawa Lab at the University of Tokyo (GCI World 2026), and I've shipped production Go, React and PostgreSQL systems.",
     },
   ],
-  objectiveLabel: "My approach:",
+  objectiveLabel: "Why both:",
   objective:
-    "Own the whole path from idea to production. Break the problem down like an engineer, build it cleanly, ship it through a repeatable pipeline, then keep improving it once real users are on it.",
+    "A model only creates value once it's in a product. I can take the work from exploratory notebook to validated model to the API and interface that serve it.",
   mantraNote:
     "My working philosophy is mada da, not yet. Every project on this page is a checkpoint, not a finish line.",
+};
+
+// The two tracks the site is split into.
+export const tracks = {
+  ml: {
+    key: "ml",
+    label: "Data Science & ML",
+    short: "Data & ML",
+    blurb: "Predictive modelling, evaluation and business impact: a University of Tokyo GCI World competition and final assignment.",
+    stats: [
+      { value: "0.760", label: "ROC-AUC, credit default" },
+      { value: "2.7×", label: "retention ROI vs random" },
+    ],
+  },
+  fullstack: {
+    key: "fullstack",
+    label: "Full-Stack Engineering",
+    short: "Full-Stack",
+    blurb: "Production web systems in Go, React and PostgreSQL: multi-bank payments, e-commerce and real-time industrial data.",
+    stats: [
+      { value: "Go", label: "services, tests, migrations" },
+      { value: "3", label: "live products featured" },
+    ],
+  },
 };
 
 // Full-stack capabilities, shown in the "What I Do" section.
@@ -68,87 +96,211 @@ export const services = [
   },
 ];
 
-// "Currently doing": the transition into AI and ML engineering.
-export const now = {
-  heading: "Transitioning into AI & ML Engineering",
-  status: "In progress",
-  intro:
-    "I'm deliberately extending my full-stack practice into AI and machine learning engineering. I've already shipped LLM-powered agents in production-style systems; now I'm going deeper into the models themselves and the infrastructure that serves them.",
-  tracks: [
-    {
-      title: "Already shipping",
-      body: "LLM agents built on the Anthropic SDK: a Jito tip-pricing agent for Solana bundles and an autonomous odds-analysis agent for TxLINE Sharp.",
-    },
-    {
-      title: "Learning now",
-      body: "Python for data work, the maths behind ML (linear algebra, probability, optimisation), and core model training and evaluation.",
-    },
-    {
-      title: "Where it's heading",
-      body: "ML engineering: serving models behind solid APIs, data pipelines, retrieval systems and evaluation, using the backend and DevOps skills I already have.",
-    },
+// ------------------------------------------------------------------ Data Science & ML track
+
+export const mlIntro = {
+  eyebrow: "Data Science & ML",
+  heading: "From raw tables to decisions",
+  body:
+    "I work on tabular machine learning end to end: cleaning and exploring the data, engineering features with domain sense, validating models properly, and translating the output into a business case someone can act on. My engineering background means the code is packaged, tested and reproducible, not just a notebook.",
+  highlights: [
+    { value: "0.7595", label: "Out-of-fold ROC-AUC on 171k loan applications" },
+    { value: "+0.063", label: "AUC gain over a logistic baseline on churn" },
+    { value: "2.7×", label: "higher break-even offer cost vs random targeting" },
+    { value: "19", label: "automated tests across the two packaged ML projects" },
   ],
 };
 
-// Top three repositories on GitHub by commit count (default branch).
+export const program = {
+  name: "GCI World 2026",
+  org: "Matsuo-Iwasawa Lab, The University of Tokyo",
+  cohort: "September 2026 cohort",
+  status: "In progress",
+  summary:
+    "A global data science program run by the Matsuo-Iwasawa Laboratory at the University of Tokyo, covering the full workflow from Python and statistics to machine learning, evaluation, marketing analytics and SQL, assessed through homework, an in-class Kaggle-style competition and a client-style final assignment.",
+  modules: [
+    { title: "Python, NumPy & statistics", detail: "Prep course: Python basics, NumPy, descriptive statistics, what machine learning is" },
+    { title: "Data cleaning with pandas", detail: "Structured data, missing values, joins and reshaping" },
+    { title: "Visualisation", detail: "Matplotlib and Seaborn for exploratory analysis" },
+    { title: "Supervised learning", detail: "Regression and classification, overfitting, regularisation, hyperparameter tuning" },
+    { title: "Model evaluation", detail: "Hold-out, k-fold and leave-one-out CV, confusion matrix, precision, recall, F1, ROC-AUC" },
+    { title: "Feature engineering & ensembles", detail: "Scaling, encoding, domain features, bagging, boosting, bias-variance trade-off" },
+    { title: "Consumer analytics & CRM", detail: "Decile analysis, RFM segmentation and churn analysis for marketing" },
+    { title: "SQL & databases", detail: "Querying, aggregation and views" },
+  ],
+  milestones: [
+    { date: "Oct 2 to Nov 20", title: "In-class competition", detail: "Home Credit Default Risk, scored on ROC-AUC", state: "Completed" },
+    { date: "Nov 28", title: "Final assignment", detail: "Telecom churn model and retention business case for a client", state: "Completed" },
+    { date: "Dec 17", title: "Competition ranking", detail: "Final leaderboard announced at Session 14", state: "Upcoming" },
+  ],
+};
+
+export const mlProjects = [
+  {
+    key: "churn",
+    title: "Telecom Churn & Retention ROI",
+    tag: "Final assignment · Client project",
+    summary:
+      "Company A, a telecom provider, asked who will churn in the next 31 to 60 days and whether contacting them pays. I joined two files on 100,000 customers, engineered usage-trend and handset-age features, beat a logistic baseline with LightGBM, then reweighted to real-world churn to price a retention campaign.",
+    metrics: [
+      { value: "0.698", label: "Hold-out ROC-AUC (baseline 0.635)" },
+      { value: "$1.50", label: "Break-even cost per contact vs $0.55 random" },
+      { value: "28.6%", label: "of monthly leavers reached by contacting 10%" },
+    ],
+    chart: {
+      title: "Leavers reached per monthly campaign",
+      caption: "Contacting 10% of 100,000 customers, reweighted to 0.93% monthly churn",
+      unit: "leavers",
+      bars: [
+        { label: "Riskiest 10% by model", value: 266, emphasis: true },
+        { label: "Random 10%", value: 93 },
+      ],
+    },
+    points: [
+      "No leakage: tree count tuned on a slice of training data, the 20% hold-out used once",
+      "Ethnicity column removed so targeting never depends on it",
+      "Every business assumption sourced (carrier churn, margin, save rate) with a sensitivity grid",
+    ],
+    stack: ["Python", "pandas", "LightGBM", "scikit-learn", "Matplotlib"],
+    codeHref: "https://github.com/Mykelsown/telecom-churn-retention",
+  },
+  {
+    key: "homecredit",
+    title: "Home Credit Default Risk",
+    tag: "In-class competition · Kaggle-style",
+    summary:
+      "Predict the probability that a loan applicant defaults, scored on ROC-AUC with only 8% positives. I built ratio features lenders actually reason with, combined the external credit scores, fixed a placeholder value hiding as data, and validated with stratified 5-fold CV before averaging the fold models.",
+    metrics: [
+      { value: "0.7595", label: "Out-of-fold ROC-AUC" },
+      { value: "171k", label: "training applications, 8.07% default" },
+      { value: "44", label: "features, 12 engineered" },
+    ],
+    chart: {
+      title: "ROC-AUC by cross-validation fold",
+      caption: "Stratified 5-fold CV; all folds within 0.01 of each other",
+      unit: "AUC",
+      domain: [0.75, 0.77],
+      dots: [
+        { label: "Fold 1", value: 0.7563 },
+        { label: "Fold 2", value: 0.7601 },
+        { label: "Fold 3", value: 0.7651 },
+        { label: "Fold 4", value: 0.7559 },
+        { label: "Fold 5", value: 0.7603 },
+      ],
+      reference: { label: "OOF", value: 0.7595 },
+    },
+    points: [
+      "Metric-first: probabilities, not labels, because AUC scores the ranking",
+      "Packaged pipeline reproduces the notebook's fold scores exactly",
+      "CI runs tests and a synthetic-data smoke run on every push",
+    ],
+    stack: ["Python", "pandas", "LightGBM", "scikit-learn", "pytest"],
+    codeHref: "https://github.com/Mykelsown/home-credit-default-risk",
+  },
+];
+
+export const appliedAI = [
+  {
+    title: "LLM tip-pricing agent",
+    context: "Smart Transaction Stack · Solana",
+    body: "An agent on the Anthropic SDK that prices Jito bundle tips from live percentile data and recent outcomes, replacing hard-coded values.",
+    href: "https://github.com/Mykelsown/smart_transaction_stack-solana-",
+  },
+  {
+    title: "Autonomous odds-analysis agent",
+    context: "TxLINE Sharp · Hackathon",
+    body: "A Go service detects sharp betting-market moves, anchors each signal on-chain and has an LLM write the analysis, running unattended on Railway.",
+    href: "https://github.com/Mykelsown/txline-sharp",
+  },
+  {
+    title: "Risk scoring in payments",
+    context: "Apapo · Safe Send",
+    body: "Recipient risk checks before money moves, using scam reports and recipient lookups, served from the Go API.",
+    href: null,
+  },
+];
+
+export const mlToolkit = [
+  { group: "Languages", items: ["Python", "SQL"] },
+  { group: "Data", items: ["pandas", "NumPy", "Matplotlib", "Seaborn"] },
+  { group: "Modelling", items: ["scikit-learn", "LightGBM", "Logistic regression", "Gradient boosting"] },
+  { group: "Evaluation", items: ["Stratified k-fold CV", "ROC-AUC & PR-AUC", "Decile / lift analysis", "Business case modelling"] },
+  { group: "Engineering", items: ["Jupyter & Colab", "pytest", "GitHub Actions", "Anthropic SDK"] },
+];
+
+// ------------------------------------------------------------------ Full-stack track
+
+// The three featured full-stack builds.
 export const topProjects = [
   {
-    title: "Go Practice Projects",
-    tag: "Backend · Systems",
-    commits: 72,
+    title: "Apapo",
+    tag: "Fintech · Multi-bank payments",
+    context: "Access Youth Tech Forge 2026 · Payments & Financial Infrastructure",
     description:
-      "My structured backend workshop in Go: eight self-contained systems built to master types, interfaces, error handling and concurrency. Includes a bounded worker-pool job processor, a concurrent log processor, a payment processing system, a sale-order HTTP endpoint, a student assessment engine and a Brainfuck interpreter.",
+      "One app for all your bank accounts. Split-Pay pays one amount from several accounts and rolls every leg back if any part fails; Split-Receive divides incoming money by your rules and records it in a settlement ledger; Safe Send checks the recipient before money moves. I designed and built the Go backend; my teammate built the React frontend.",
     highlights: [
-      "N-worker pool with graceful channel shutdown",
-      "Concurrent file and log processing with goroutines",
-      "Domain modelling with interfaces and methods",
+      "Atomic multi-leg rollback with a retry worker for failed reversals",
+      "Idempotent transfers and integer-kobo accounting, no float drift",
+      "Encrypted bank links, PIN auth, audit log, 9 PostgreSQL migrations",
     ],
-    stack: ["Go", "Goroutines", "Channels", "Interfaces", "net/http"],
-    href: null,
-    codeHref: "https://github.com/Mykelsown/GO-practice-projects",
+    stack: ["Go", "chi", "PostgreSQL", "Docker", "React 19", "TypeScript", "Tailwind v4"],
+    href: "http://102.223.38.110:8080",
+    codeHref: null,
+    codeNote: "Private repository",
+  },
+  {
+    title: "SkinByWura",
+    tag: "Full-stack e-commerce",
+    context: "React storefront + Go API",
+    description:
+      "A Gen-Z skincare store. The React and Vite storefront covers browsing with filter, sort and search, cart, wishlist, auth, a checkout drawer and order history. Behind it, a Go API with handler, service and store layers, session auth and versioned PostgreSQL migrations for products, users, carts, wishlists and orders.",
+    highlights: [
+      "Layered Go backend: handlers, services and stores per domain",
+      "5 versioned migrations plus seed data",
+      "Cart bound to the authenticated session, order history in profile",
+    ],
+    stack: ["React", "Vite", "Go", "PostgreSQL", "Vercel"],
+    href: "https://skinbywura.vercel.app/",
+    codeHref: "https://github.com/Mykelsown/skinbywura_backend",
+    secondaryCode: { label: "Frontend", href: "https://github.com/Mykelsown/skinbywura_frontend" },
   },
   {
     title: "RSV: Refinery Supply Verification",
-    tag: "Full-Stack · Real-Time",
-    commits: 71,
+    tag: "Real-time industrial data",
+    context: "Go API + React dashboards",
     description:
-      "A tamper-evident, real-time system that records crude intake, production unit throughput and truck-loading events, reconciles them daily and surfaces the results on role-specific dashboards. Go and Chi API on PostgreSQL 15 (Docker), live updates over Server-Sent Events, role-based access control, a simulation engine with pause and resume, and a React and TypeScript dashboard with a regulatory portal.",
+      "A tamper-evident system that records crude intake, production throughput and truck-loading events, reconciles them daily and shows the results on role-specific dashboards and a regulatory portal. Go and Chi on PostgreSQL 15, live updates over Server-Sent Events, role-based access and a simulation engine with pause and resume.",
     highlights: [
       "Tamper-evident ledger with daily reconciliation",
-      "SSE live feed with role-based access",
-      "Found and fixed a cumulative-reading bug that inflated daily totals",
+      "SSE live feed with role-based access control",
+      "Diagnosed and fixed a cumulative-reading bug that inflated daily totals",
     ],
     stack: ["Go", "Chi", "PostgreSQL", "Docker", "React", "TypeScript", "SSE"],
-    href: null,
+    href: "https://rsv-project-fawn.vercel.app/",
     codeHref: "https://github.com/Mykelsown/RSV-project",
-  },
-  {
-    title: "DevMatch",
-    tag: "Web3 · Zero-Knowledge",
-    commits: 58,
-    description:
-      "A privacy-first developer team-matching platform on the Midnight network. Developers commit their skills and availability on-chain as a hash, and a zero-knowledge circuit proves compatibility with a team's requirements without revealing the raw profile. The contract is deployed on Midnight Preview, the frontend runs on Vercel and GitHub OAuth runs as a serverless function.",
-    highlights: [
-      "Compact ZK contract deployed to Midnight Preview",
-      "Serverless GitHub OAuth with CSRF state",
-      "Multi-wallet discovery (Lace, 1AM) with fallbacks",
-    ],
-    stack: ["Compact", "React", "TypeScript", "Vite", "Tailwind", "Vercel"],
-    href: "https://devmatch.vercel.app",
-    codeHref: "https://github.com/Mykelsown/devmatch",
   },
 ];
 
 export const projects = [
   {
-    title: "SkinByWura",
-    tag: "Full-Stack E-commerce",
+    title: "DevMatch",
+    tag: "Web3 · Zero-knowledge",
     description:
-      "A Gen-Z skincare store. A React and Vite storefront with cart, wishlist, auth, checkout drawer and order history, backed by a Go API with handler, service and store layers, versioned PostgreSQL migrations and session auth.",
-    stack: ["React", "Go", "PostgreSQL", "Migrations"],
-    image: "skin-by-wura.png",
-    href: "https://mykelsown.github.io/Skin-By-Wura/",
-    codeHref: "https://github.com/Mykelsown/skinbywura_backend",
+      "Privacy-first developer team matching on the Midnight network: a zero-knowledge circuit proves a developer fits a team's requirements without revealing their profile. Contract deployed to Midnight Preview, serverless GitHub OAuth.",
+    stack: ["Compact", "React", "TypeScript", "Vercel"],
+    image: null,
+    href: "https://devmatch.vercel.app",
+    codeHref: "https://github.com/Mykelsown/devmatch",
+  },
+  {
+    title: "Go Practice Projects",
+    tag: "Backend · Concurrency",
+    description:
+      "Eight self-contained Go systems built to master types, interfaces and concurrency, including an N-worker job pool with graceful shutdown, a concurrent log processor and a payment processing system.",
+    stack: ["Go", "Goroutines", "Channels"],
+    image: null,
+    href: null,
+    codeHref: "https://github.com/Mykelsown/GO-practice-projects",
   },
   {
     title: "KSI Gadgets Store",
@@ -254,6 +406,13 @@ export const experience = [
 
 export const education = [
   {
+    title: "GCI World 2026: Global Data Science Program",
+    org: "Matsuo-Iwasawa Lab, The University of Tokyo",
+    period: "Sep 2026 to present",
+    description:
+      "Python, statistics, pandas, visualisation, supervised learning, model evaluation, feature engineering, ensembles, CRM analytics and SQL, with an in-class competition and a client final assignment.",
+  },
+  {
     title: "National Diploma, Mechatronics Engineering",
     org: "Lagos State Polytechnic (LASPOTECH)",
     period: "2021 to 2024",
@@ -282,12 +441,12 @@ export const toolkit = [
   { logo: "python", name: "Python" },
 ];
 
-export const softSkills = ["Systems thinking", "Debugging & root cause", "Clear documentation", "Ownership"];
-export const skillSet = ["API design", "Database modelling", "CI/CD & deploys", "Real-time systems", "UI engineering", "LLM integration"];
+export const softSkills = ["Systems thinking", "Business framing", "Clear documentation", "Ownership"];
+export const skillSet = ["Machine learning", "Feature engineering", "Model evaluation", "API design", "Database modelling", "CI/CD & deploys"];
 export const interests = ["AI & ML", "Distributed systems", "Web3 infrastructure", "Trading tools"];
-export const languages = ["Go", "TypeScript", "JavaScript", "SQL", "Python", "Rust"];
+export const languages = ["Python", "SQL", "Go", "TypeScript", "JavaScript", "Rust"];
 
 export const contact = {
-  heading: "Let's build something",
-  sub: "Open to full-stack and backend roles, AI/ML engineering opportunities, freelance builds and open-source collaboration.",
+  heading: "Let's work together",
+  sub: "Open to data scientist, ML engineer and full-stack roles, as well as freelance builds and open-source collaboration.",
 };
