@@ -23,12 +23,12 @@
     Data scientist and ML engineer working on tabular machine learning end to end: cleaning and exploring data, engineering
     features with domain sense, validating models properly and turning the output into a business case someone can act on.
     Training with the Matsuo-Iwasawa Lab at the University of Tokyo (GCI World 2026). A full-stack engineering background
-    (Go, React, PostgreSQL) means the work ships as packaged, tested, reproducible code, and can be served behind an API.
+    (Go, React, PostgreSQL) means the work ships as packaged, tested, reproducible code.
   </p>
 
   <h2>Skills</h2>
   <dl class="skills">
-    <dt>Languages</dt><dd>Python, SQL; also Go and TypeScript for serving models and building products</dd>
+    <dt>Languages</dt><dd>Python, SQL; also Go and TypeScript for backends and LLM agents</dd>
     <dt>Data</dt><dd>pandas, NumPy, Matplotlib, Seaborn, joins and reshaping, missing-value handling</dd>
     <dt>Modelling</dt><dd>scikit-learn, LightGBM, logistic regression, gradient boosting, bagging, regularisation, tuning</dd>
     <dt>Evaluation</dt><dd>Stratified k-fold CV, hold-out discipline, ROC-AUC, PR-AUC, precision, recall, F1, decile and lift analysis</dd>
@@ -66,9 +66,8 @@
   <h2>Applied AI</h2>
   <div class="item">
     <ul>
-      <li><strong>LLM tip-pricing agent</strong> (Superteam Nigeria, 2026): an agent on the Anthropic SDK prices Solana Jito bundle tips from live percentile data and recent outcomes, replacing hard-coded values.</li>
-      <li><strong>Autonomous odds-analysis agent</strong> (TxLINE Sharp hackathon): a Go service detects sharp betting-market moves, anchors each signal on-chain and has an LLM write the analysis, running unattended on Railway.</li>
-      <li><strong>Payment risk checks</strong> (Apapo): recipient checks from scam reports and lookups before money moves, served from a Go API I built.</li>
+      <li><strong>LLM tip-pricing agent</strong> (Superteam Nigeria, Jun 2026): an Anthropic SDK agent sets each Solana bundle tip from live percentiles, leader timing and recent outcomes. Enforced a parseable output line, validated every reply, and on failure fell back to the p50 tip with the decision flagged and logged.</li>
+      <li><strong>TxLINE Sharp odds-analysis agent</strong> (hackathon, Jul 2026): a Go agent sends sharp odds moves to Claude for analysis, scores every signal against the final result and tracks two strategy agents' simulated P&amp;L; Docker on Railway, live frontend at txline-sharp.vercel.app.</li>
     </ul>
   </div>
 
@@ -78,17 +77,18 @@
     <ul><li>Node.js and TypeScript services, Paystack payment integration end to end, and PostgreSQL reliability fixes.</li></ul>
   </div>
   <div class="item">
+    <div class="item-head"><strong>Software Engineering Fellow, Learn2Earn NG</strong><span class="meta">2025 to present</span></div>
+    <ul><li>Fellowship programme: learned Go for backend engineering (piscine, timed checkpoints, project work) and Python, now applied to data science.</li></ul>
+  </div>
+  <div class="item">
     <div class="item-head"><strong>Full-stack projects</strong><span class="meta">2025 to 2026</span></div>
     <ul><li>Go backends on PostgreSQL with React frontends: Apapo (multi-bank payments with atomic rollback), SkinByWura (e-commerce) and RSV (real-time refinery data over SSE).</li></ul>
   </div>
 
   <h2>Education</h2>
-  <div class="item">
-    <div class="item-head"><strong>GCI World 2026: Global Data Science Program, Matsuo-Iwasawa Lab, The University of Tokyo</strong><span class="meta">Sep 2026, in progress</span></div>
-    <p class="sub">Python and statistics, pandas, visualisation, supervised learning, model evaluation, feature engineering and ensembles, consumer analytics and CRM, SQL.</p>
-  </div>
-  <div class="item">
-    <div class="item-head"><strong>National Diploma, Mechatronics Engineering, Lagos State Polytechnic (LASPOTECH)</strong><span class="meta">2021 to 2024</span></div>
-  </div>
+  <ul>
+    <li><strong>GCI World 2026: Global Data Science Program</strong>, Matsuo-Iwasawa Lab, The University of Tokyo, Sep 2026, in progress</li>
+    <li>National Diploma, Mechatronics Engineering, Lagos State Polytechnic (LASPOTECH), 2021 to 2024</li>
+  </ul>
 </body>
 </html>

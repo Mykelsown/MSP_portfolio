@@ -39,7 +39,7 @@ export const aboutText = {
   ],
   objectiveLabel: "Why both:",
   objective:
-    "A model only creates value once it's in a product. I can take the work from exploratory notebook to validated model to the API and interface that serve it.",
+    "A model only creates value once it's in a product. I take the work from exploratory notebook to a validated, tested model, and my backend experience is the foundation for serving models behind an API.",
   mantraNote:
     "My working philosophy is mada da, not yet. Every project on this page is a checkpoint, not a finish line.",
 };
@@ -208,22 +208,16 @@ export const appliedAI = [
     title: "LLM tip-pricing agent",
     icon: "sparkles",
     context: "Smart Transaction Stack · Solana",
-    body: "An agent on the Anthropic SDK that prices Jito bundle tips from live percentile data and recent outcomes, replacing hard-coded values.",
+    body: "An agent on the Anthropic SDK decides each Solana bundle tip from live tip percentiles, slots until the Jito leader, recent landed/failed outcomes and network load. The model must end with one parseable TIP line; the reply is validated, and if parsing fails the agent falls back to the p50 tip, flags it as a fallback and logs a warning.",
     href: "https://github.com/Mykelsown/smart_transaction_stack-solana-",
   },
   {
     title: "Autonomous odds-analysis agent",
     icon: "pulse",
     context: "TxLINE Sharp · Hackathon",
-    body: "A Go service detects sharp betting-market moves, anchors each signal on-chain and has an LLM write the analysis, running unattended on Railway.",
+    body: "A Go agent flags sharp World Cup 2026 odds moves and sends each signal to Claude, system-prompted as an analyst, for a short market read. Every signal is anchored to a Solana block hash and later scored against the final result, while two strategy agents (momentum vs contrarian) track simulated P&L. If the model call fails, the signal is marked and the agent keeps running.",
     href: "https://github.com/Mykelsown/txline-sharp",
-  },
-  {
-    title: "Risk scoring in payments",
-    icon: "shield",
-    context: "Apapo · Safe Send",
-    body: "Recipient risk checks before money moves, using scam reports and recipient lookups, served from the Go API.",
-    href: null,
+    liveHref: "https://txline-sharp.vercel.app",
   },
 ];
 
@@ -433,11 +427,11 @@ export const education = [
       "Capstone: an automated sun-tracking solar system using Arduino and control logic. Systems thinking that carries straight into backend engineering.",
   },
   {
-    title: "L2E Software Engineering Track (Go)",
-    org: "Structured Go curriculum and checkpoints",
-    period: "2025 to 2026",
+    title: "Learn2Earn NG Software Engineering Fellowship",
+    org: "Fellowship programme (not a salaried role)",
+    period: "2025 to present",
     description:
-      "Piscine, checkpoints and projects (GO-Reloaded, ASCII-Art series) alongside Learning Go (Bodner) and Let's Go (Edwards).",
+      "Learned Go for backend engineering (piscine, timed checkpoints, GO-Reloaded and the ASCII-Art series, alongside Learning Go and Let's Go) and Python, which I now use for data science in GCI World 2026.",
   },
 ];
 
