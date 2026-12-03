@@ -11,7 +11,11 @@ export const profile = {
   phone: "09132392431",
   github: "https://github.com/Mykelsown",
   githubHandle: "github.com/Mykelsown",
-  resumePdf: "/resume/Samuel_Micheal_Pelumi_Resume.pdf",
+  // One resume per track, so each visitor gets the one for the section they are viewing.
+  resumes: {
+    ml: { href: "/resume/Samuel_Micheal_Pelumi_ML_Engineer_Resume.pdf", label: "ML engineer resume" },
+    fullstack: { href: "/resume/Samuel_Micheal_Pelumi_FullStack_Resume.pdf", label: "Full-stack resume" },
+  },
   tagline:
     "I build models that answer business questions, and the software that puts them in front of people.",
   linkedin: "https://www.linkedin.com/in/micheal-samuel-ba602b292/",
@@ -202,18 +206,21 @@ export const mlProjects = [
 export const appliedAI = [
   {
     title: "LLM tip-pricing agent",
+    icon: "sparkles",
     context: "Smart Transaction Stack · Solana",
     body: "An agent on the Anthropic SDK that prices Jito bundle tips from live percentile data and recent outcomes, replacing hard-coded values.",
     href: "https://github.com/Mykelsown/smart_transaction_stack-solana-",
   },
   {
     title: "Autonomous odds-analysis agent",
+    icon: "pulse",
     context: "TxLINE Sharp · Hackathon",
     body: "A Go service detects sharp betting-market moves, anchors each signal on-chain and has an LLM write the analysis, running unattended on Railway.",
     href: "https://github.com/Mykelsown/txline-sharp",
   },
   {
     title: "Risk scoring in payments",
+    icon: "shield",
     context: "Apapo · Safe Send",
     body: "Recipient risk checks before money moves, using scam reports and recipient lookups, served from the Go API.",
     href: null,
@@ -244,6 +251,8 @@ export const topProjects = [
       "Encrypted bank links, PIN auth, audit log, 9 PostgreSQL migrations",
     ],
     stack: ["Go", "chi", "PostgreSQL", "Docker", "React 19", "TypeScript", "Tailwind v4"],
+    image: "apapo.webp",
+    imageAlt: "Apapo Split-Pay screen: transfer amount, recipient method and bank, with a live clearing status",
     href: "http://102.223.38.110:8080",
     codeHref: null,
     codeNote: "Private repository",
@@ -260,6 +269,8 @@ export const topProjects = [
       "Cart bound to the authenticated session, order history in profile",
     ],
     stack: ["React", "Vite", "Go", "PostgreSQL", "Vercel"],
+    image: "skinbywura.webp",
+    imageAlt: "SkinByWura home page: hero headline, shop buttons and a portrait product image",
     href: "https://skinbywura.vercel.app/",
     codeHref: "https://github.com/Mykelsown/skinbywura_backend",
     secondaryCode: { label: "Frontend", href: "https://github.com/Mykelsown/skinbywura_frontend" },
@@ -276,6 +287,8 @@ export const topProjects = [
       "Diagnosed and fixed a cumulative-reading bug that inflated daily totals",
     ],
     stack: ["Go", "Chi", "PostgreSQL", "Docker", "React", "TypeScript", "SSE"],
+    image: "rsv.webp",
+    imageAlt: "RSV landing page: headline about verified refinery records over a refinery photo",
     href: "https://rsv-project-fawn.vercel.app/",
     codeHref: "https://github.com/Mykelsown/RSV-project",
   },

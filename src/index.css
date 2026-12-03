@@ -90,7 +90,7 @@ body {
   text-transform: uppercase;
 }
 
-/* Soft ground shadow that seats the 3D contact icons on the page. */
+/* Soft ground shadow that seats the custom 3D icons (Icon3D.jsx) on the page. */
 .icon-3d {
   filter: drop-shadow(0 5px 6px rgba(28, 58, 85, 0.2));
   transition: transform 0.25s ease;

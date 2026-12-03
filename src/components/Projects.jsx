@@ -4,7 +4,7 @@ import SectionHeading from "./SectionHeading";
 import { profile, projects, topProjects } from "../data/content";
 import { useReveal } from "../hooks/useReveal";
 
-const IMAGES = import.meta.glob("../assets/imgs/*.{png,jpg}", { eager: true, import: "default" });
+const IMAGES = import.meta.glob("../assets/imgs/*.{png,jpg,webp}", { eager: true, import: "default" });
 
 function resolveImage(name) {
   if (!name) return undefined;
@@ -75,22 +75,54 @@ function StackList({ stack }) {
   );
 }
 
+// A live-site screenshot inside a minimal browser frame, linking to the site.
+function BrowserShot({ src, alt, href, title }) {
+  const frame = (
+    <div className="overflow-hidden rounded-2xl border border-hairline bg-surface card-shadow">
+      <div className="flex items-center gap-1.5 border-b border-hairline px-4 py-2.5" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--line)" }} />
+        <span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--line)" }} />
+        <span className="h-2.5 w-2.5 rounded-full" style={{ background: "var(--line)" }} />
+      </div>
+      <div className="aspect-[16/10] overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      </div>
+    </div>
+  );
+  if (!href) return frame;
+  return (
+    <a href={href} target="_blank" rel="noreferrer" className="group block" title={`Open ${title}`}>
+      {frame}
+    </a>
+  );
+}
+
 function FeaturedProject({ project, rank }) {
   const ref = useReveal();
   const flip = rank % 2 === 0;
+  const image = resolveImage(project.image);
   return (
     <article
       ref={ref}
-      className="reveal grid grid-cols-1 overflow-hidden rounded-[2.5rem] border border-hairline bg-surface card-shadow lg:grid-cols-[0.8fr_1.2fr]"
+      className="reveal grid grid-cols-1 overflow-hidden rounded-[2.5rem] border border-hairline bg-surface card-shadow lg:grid-cols-2"
     >
       <div
-        className={`relative flex flex-col justify-between gap-10 p-8 sm:p-10 ${flip ? "lg:order-2" : ""}`}
+        className={`relative flex flex-col justify-between gap-8 p-8 sm:p-10 ${flip ? "lg:order-2" : ""}`}
         style={{ background: "linear-gradient(160deg, var(--panel), var(--accent-soft))" }}
       >
-        <p className="label text-accent">{project.context}</p>
-        <p className="font-display text-[7rem] leading-none sm:text-[9rem]" style={{ color: "var(--accent-ink)" }}>
-          {String(rank).padStart(2, "0")}
-        </p>
+        <div className="flex items-start justify-between gap-4">
+          <p className="label text-accent">{project.context}</p>
+          <p className="font-display text-5xl leading-none" style={{ color: "var(--accent-ink)" }} aria-hidden="true">
+            {String(rank).padStart(2, "0")}
+          </p>
+        </div>
+        {image && <BrowserShot src={image} alt={project.imageAlt} href={project.href} title={project.title} />}
         <StackList stack={project.stack} />
       </div>
 

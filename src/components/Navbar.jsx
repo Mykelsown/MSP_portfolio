@@ -66,10 +66,11 @@ export default function Navbar({ track, onTrackChange }) {
 
           <div className="flex items-center gap-3">
             <a
-              href={profile.resumePdf}
+              href={profile.resumes[track].href}
               download
               className="hidden rounded-full px-5 py-2 text-sm font-bold text-white transition-transform hover:scale-[1.03] lg:inline-block"
               style={{ background: "var(--text)" }}
+              aria-label={`Download ${profile.resumes[track].label}`}
             >
               Resume
             </a>
@@ -106,12 +107,12 @@ export default function Navbar({ track, onTrackChange }) {
               </a>
             ))}
             <a
-              href={profile.resumePdf}
+              href={profile.resumes[track].href}
               download
               className="mt-2 rounded-xl px-3 py-2.5 text-center text-sm font-bold text-white"
               style={{ background: "var(--text)" }}
             >
-              Download Resume
+              Download {profile.resumes[track].label}
             </a>
           </nav>
         </div>

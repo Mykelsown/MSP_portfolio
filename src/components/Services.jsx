@@ -1,26 +1,18 @@
-import { Database, Layout, Rocket, Server } from "lucide-react";
 import { services } from "../data/content";
 import { useReveal } from "../hooks/useReveal";
 import SectionHeading from "./SectionHeading";
-
-const ICONS = { frontend: Layout, backend: Server, data: Database, devops: Rocket };
+import Icon3D from "./Icon3D";
 
 function ServiceCard({ service, index }) {
   const ref = useReveal();
-  const Icon = ICONS[service.key];
   return (
     <article
       ref={ref}
-      className="reveal flex flex-col rounded-3xl border border-hairline bg-surface p-7 card-shadow transition-transform hover:-translate-y-1"
+      className="reveal group flex flex-col rounded-3xl border border-hairline bg-surface p-7 card-shadow transition-transform hover:-translate-y-1"
       style={{ transitionDelay: `${index * 60}ms` }}
     >
       <div className="flex items-center justify-between">
-        <span
-          className="flex h-11 w-11 items-center justify-center rounded-2xl"
-          style={{ background: "var(--accent-soft)", color: "var(--accent-ink)" }}
-        >
-          <Icon size={20} />
-        </span>
+        <Icon3D name={service.key} size={56} />
         <span className="font-display text-2xl" style={{ color: "var(--panel-border)" }}>
           {String(index + 1).padStart(2, "0")}
         </span>

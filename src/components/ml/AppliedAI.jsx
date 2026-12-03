@@ -1,4 +1,5 @@
-import { ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Icon3D from "../Icon3D";
 import { appliedAI, mlToolkit } from "../../data/content";
 import { useReveal } from "../../hooks/useReveal";
 import SectionHeading from "../SectionHeading";
@@ -12,13 +13,7 @@ function AICard({ item }) {
       {...(item.href ? { href: item.href, target: "_blank", rel: "noreferrer" } : {})}
       className="reveal group flex flex-col rounded-3xl border border-hairline bg-surface p-7 card-shadow transition-transform hover:-translate-y-1"
     >
-      <span
-        className="flex h-11 w-11 items-center justify-center rounded-2xl"
-        style={{ background: "var(--accent-soft)", color: "var(--accent-ink)" }}
-        aria-hidden="true"
-      >
-        <Sparkles size={19} />
-      </span>
+      <Icon3D name={item.icon} size={56} className="group-hover:-translate-y-1" />
       <p className="label mt-6 text-muted">{item.context}</p>
       <h3 className="mt-2 font-display text-xl">{item.title}</h3>
       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{item.body}</p>
