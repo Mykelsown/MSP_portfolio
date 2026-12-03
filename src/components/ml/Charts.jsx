@@ -104,46 +104,63 @@ export function DotStrip({ chart }) {
         <p className="mt-0.5 text-xs text-muted">{chart.caption}</p>
       </figcaption>
 
-      <div className="relative mx-2 h-24">
-        {/* track */}
-        <div aria-hidden="true" className="absolute inset-x-0 top-10 h-px" style={{ background: "var(--border)" }} />
-        {/* reference line: out-of-fold score */}
-        <div aria-hidden="true" className="absolute top-2 bottom-6 w-px" style={{ left: `${pos(chart.reference.value)}%`, background: "var(--text)" }} />
-        <span
-          aria-hidden="true"
-          className="absolute top-0 -translate-x-1/2 -translate-y-full whitespace-nowrap text-[11px] font-bold"
-          style={{ left: `${pos(chart.reference.value)}%` }}
-        >
-          {chart.reference.label} {chart.reference.value.toFixed(4)}
-        </span>
-        {chart.dots.map((d) => (
-          <button
-            key={d.label}
-            type="button"
-            onMouseEnter={(e) => show(e, d)}
-            onFocus={(e) => show(e, d)}
-            onMouseLeave={() => setTip(null)}
-            onBlur={() => setTip(null)}
-            className="absolute top-10 flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            style={{ left: `${pos(d.value)}%` }}
-            aria-label={`${d.label}: ${d.value}`}
-          >
-            <span
-              className="block h-3 w-3 rounded-full"
-              style={{ background: "var(--accent)", boxShadow: "0 0 0 2px var(--bg-elevated)" }}
-            />
-          </button>
-        ))}
-        {ticks.map((t) => (
+      {/* One row per fold so close values never overlap; the out-of-fold score is a vertical reference line. */}
+      <div className="grid grid-cols-[3.25rem_1fr_3rem] items-center gap-x-3 gap-y-1.5 text-xs">
+        <span />
+        <div className="relative h-5">
           <span
-            key={t}
             aria-hidden="true"
-            className="absolute bottom-0 -translate-x-1/2 text-[11px] tabular-nums text-muted"
-            style={{ left: `${pos(t)}%` }}
+            className="absolute bottom-0 -translate-x-1/2 whitespace-nowrap text-[11px] font-bold"
+            style={{ left: `${pos(chart.reference.value)}%` }}
           >
-            {t.toFixed(2)}
+            {chart.reference.label} {chart.reference.value.toFixed(4)}
           </span>
+        </div>
+        <span />
+
+        {chart.dots.map((d) => (
+          <div key={d.label} className="contents">
+            <span className="text-muted">{d.label}</span>
+            <div className="relative h-6">
+              <div aria-hidden="true" className="absolute inset-x-0 top-1/2 h-px" style={{ background: "var(--border)" }} />
+              <div
+                aria-hidden="true"
+                className="absolute inset-y-0 w-px"
+                style={{ left: `${pos(chart.reference.value)}%`, background: "var(--text)" }}
+              />
+              <button
+                type="button"
+                onMouseEnter={(e) => show(e, d)}
+                onFocus={(e) => show(e, d)}
+                onMouseLeave={() => setTip(null)}
+                onBlur={() => setTip(null)}
+                className="absolute top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                style={{ left: `${pos(d.value)}%` }}
+                aria-label={`${d.label}: ${d.value}`}
+              >
+                <span
+                  className="block h-3 w-3 rounded-full"
+                  style={{ background: "var(--accent)", boxShadow: "0 0 0 2px var(--bg)" }}
+                />
+              </button>
+            </div>
+            <span className="text-right font-bold tabular-nums">{d.value.toFixed(4)}</span>
+          </div>
         ))}
+
+        <span />
+        <div aria-hidden="true" className="relative h-5">
+          {ticks.map((t) => (
+            <span
+              key={t}
+              className="absolute bottom-0 -translate-x-1/2 text-[11px] tabular-nums text-muted"
+              style={{ left: `${pos(t)}%` }}
+            >
+              {t.toFixed(2)}
+            </span>
+          ))}
+        </div>
+        <span />
       </div>
       <Tooltip tip={tip} />
       <DataTable caption={chart.title} rows={[...chart.dots, chart.reference]} unit={chart.unit} />
