@@ -18,7 +18,7 @@ export const profile = {
   },
   tagline:
     "I build models that answer business questions, and the software that puts them in front of people.",
-  linkedin: "https://www.linkedin.com/in/micheal-samuel-ba602b292/",
+  linkedin: "https://www.linkedin.com/in/samuelmichealpelumi/",
   mantraJa: "未だだ",
   mantraRomaji: "mada da",
   mantraMeaning: "not yet",
