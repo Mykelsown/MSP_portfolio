@@ -2,7 +2,7 @@ import { ArrowRight, Download } from "lucide-react";
 import Curves from "./Curves";
 import Icon3D from "./Icon3D";
 import { aboutText, profile, tracks } from "../data/content";
-import photo from "../assets/imgs/micheal-photo.jpg";
+import photo from "../assets/imgs/micheal-portrait.webp";
 
 const CONTACTS = [
   { icon: "email", value: profile.email, href: `mailto:${profile.email}` },

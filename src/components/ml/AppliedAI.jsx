@@ -6,23 +6,28 @@ import SectionHeading from "../SectionHeading";
 
 function AICard({ item }) {
   const ref = useReveal();
-  const Wrapper = item.href ? "a" : "div";
   return (
-    <Wrapper
+    <article
       ref={ref}
-      {...(item.href ? { href: item.href, target: "_blank", rel: "noreferrer" } : {})}
       className="reveal group flex flex-col rounded-3xl border border-hairline bg-surface p-7 card-shadow transition-transform hover:-translate-y-1"
     >
       <Icon3D name={item.icon} size={56} className="group-hover:-translate-y-1" />
       <p className="label mt-6 text-muted">{item.context}</p>
       <h3 className="mt-2 font-display text-xl">{item.title}</h3>
       <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{item.body}</p>
-      {item.href && (
-        <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-accent group-hover:underline">
-          View code <ArrowUpRight size={15} />
-        </span>
-      )}
-    </Wrapper>
+      <div className="mt-5 flex flex-wrap gap-5">
+        {item.href && (
+          <a href={item.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline">
+            View code <ArrowUpRight size={15} />
+          </a>
+        )}
+        {item.liveHref && (
+          <a href={item.liveHref} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline">
+            Live demo <ArrowUpRight size={15} />
+          </a>
+        )}
+      </div>
+    </article>
   );
 }
 
@@ -34,9 +39,9 @@ export default function AppliedAI() {
         <SectionHeading
           eyebrow="Applied AI"
           title="Models inside real systems"
-          sub="Where my engineering work already uses AI: LLM agents and risk checks running in services I built."
+          sub="Two LLM agents running inside services I built, with their outputs validated, logged and tracked against real outcomes."
         />
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
           {appliedAI.map((item) => (
             <AICard key={item.title} item={item} />
           ))}
