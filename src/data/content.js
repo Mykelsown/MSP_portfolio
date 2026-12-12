@@ -8,7 +8,7 @@ export const profile = {
   roles: ["Data Scientist & ML Engineer", "Full-Stack Software Engineer"],
   location: "Lagos, Nigeria",
   email: "mykelsamuel512@gmail.com",
-  phone: "09132392431",
+  phone: "07012697238",
   github: "https://github.com/Mykelsown",
   githubHandle: "github.com/Mykelsown",
   // One resume per track, so each visitor gets the one for the section they are viewing.
