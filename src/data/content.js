@@ -290,6 +290,16 @@ export const topProjects = [
 
 export const projects = [
   {
+    title: "LeakTrace",
+    tag: "Hackathon · Onchain data licensing",
+    description:
+      "Built at the Hackmamba Lagos Hackathon. Data owners license datasets to partners and ML vendors as NFTs; every download is a copy with hidden canary rows unique to that wallet, so a leaked file names its source. Licenses, downloads and leak reports are recorded on Avalanche Fuji, with a Django indexer and gateway behind it. 19 Foundry and 14 pytest tests.",
+    stack: ["Solidity", "Foundry", "Django", "PostgreSQL", "React", "wagmi"],
+    image: "leaktrace.webp",
+    href: "https://leaktrace-ledger.netlify.app",
+    codeHref: "https://github.com/Mykelsown/leaktrace",
+  },
+  {
     title: "DevMatch",
     tag: "Web3 · Zero-knowledge",
     description:
