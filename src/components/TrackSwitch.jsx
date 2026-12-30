@@ -5,7 +5,7 @@ const ICONS = { ml: BrainCircuit, fullstack: Code2 };
 
 // Segmented control for switching between the two portfolio tracks.
 export default function TrackSwitch({ track, onChange, size = "md", className = "" }) {
-  const pad = size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm";
+  const pad = size === "sm" ? "px-3 py-1.5 text-xs max-[374px]:px-2" : "px-4 py-2 text-sm";
   return (
     <div
       role="group"
@@ -21,12 +21,12 @@ export default function TrackSwitch({ track, onChange, size = "md", className = 
             type="button"
             aria-pressed={active}
             onClick={() => onChange(t.key)}
-            className={`inline-flex items-center gap-1.5 rounded-full font-bold transition-colors ${pad} ${
+            className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full font-bold transition-colors ${pad} ${
               active ? "text-white" : "text-muted hover:text-[var(--text)]"
             }`}
             style={active ? { background: "var(--text)" } : undefined}
           >
-            <Icon size={size === "sm" ? 13 : 15} aria-hidden="true" />
+            <Icon size={size === "sm" ? 13 : 15} className="max-[374px]:hidden" aria-hidden="true" />
             {t.short}
           </button>
         );
