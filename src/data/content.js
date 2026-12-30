@@ -290,6 +290,16 @@ export const topProjects = [
 
 export const projects = [
   {
+    title: "Spiik",
+    tag: "Hackathon · Speech AI",
+    description:
+      "My entry for the Sarvam Year-End Hackathon: a speaking coach that starts in the language you think in. Say an idea in Hindi, get a short English talk made from it, say it aloud, then see your filler words, pace, long pauses and clarity, with one tip to work on. Plain code does the counting; Sarvam's models handle speech, writing and the clarity score. 128 automated tests.",
+    stack: ["TypeScript", "React", "Express", "Sarvam AI", "Tailwind CSS"],
+    image: "spiik.webp",
+    href: "https://spiik-coach.onrender.com",
+    codeHref: "https://github.com/Mykelsown/spiik-coach",
+  },
+  {
     title: "LeakTrace",
     tag: "Hackathon · Onchain data licensing",
     description:
