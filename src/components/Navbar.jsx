@@ -40,9 +40,9 @@ export default function Navbar({ track, onTrackChange }) {
         }`}
       >
         <div
-          className={`flex w-full items-center justify-between gap-3 rounded-full border px-3 py-2 backdrop-blur-md transition-all duration-300 sm:px-5 ${
-            scrolled
-              ? "border-hairline bg-surface/85 card-shadow"
+          className={`flex w-full items-center justify-between gap-3 rounded-full border px-3 py-2 transition-all duration-300 sm:px-5 ${
+            scrolled || open
+              ? "border-hairline bg-surface card-shadow"
               : "border-transparent bg-transparent"
           }`}
         >
@@ -50,7 +50,7 @@ export default function Navbar({ track, onTrackChange }) {
             <img src={profile.initials} alt="Samuel Micheal Pelumi logo" className="h-10 w-auto" />
           </a>
 
-          <TrackSwitch track={track} onChange={(t) => onTrackChange(t, { scroll: false })} size="sm" className="hidden sm:inline-flex" />
+          <TrackSwitch track={track} onChange={(t) => onTrackChange(t, { scroll: false })} size="sm" />
 
           <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Sections">
             {links.map((link) => (
@@ -87,21 +87,14 @@ export default function Navbar({ track, onTrackChange }) {
       </div>
 
       {open && (
-        <div className="mx-4 mt-1 rounded-3xl border border-hairline bg-surface/95 p-4 backdrop-blur-md card-shadow lg:hidden">
-          <TrackSwitch
-            track={track}
-            onChange={(t) => {
-              onTrackChange(t, { scroll: false });
-            }}
-            className="mb-3 w-full justify-center sm:hidden"
-          />
+        <div className="mx-4 mt-1 rounded-3xl border border-hairline bg-surface p-4 card-shadow lg:hidden">
           <nav className="flex flex-col gap-1" aria-label="Sections">
             {links.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-2.5 text-sm text-muted hover:bg-soft hover:text-[var(--text)]"
+                className="rounded-xl px-3 py-2.5 text-sm text-[var(--text)] hover:bg-[var(--bg-soft)]"
               >
                 {link.label}
               </a>
